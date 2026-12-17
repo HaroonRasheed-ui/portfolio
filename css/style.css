@@ -2654,6 +2654,17 @@ img {
   }
 }
 
+/* Compact audio label on medium laptops so nav never overflows */
+@media (max-width: 1120px) {
+  .audio-label {
+    display: none;
+  }
+  #audio-toggle-btn {
+    width: 34px;
+    padding: 0;
+  }
+}
+
 /* Tablet & Smaller Laptops: Switch to Mobile Drawer below 960px */
 @media (max-width: 960px) {
   .nav-menu-bar, .cmdk-shortcut-pill {
@@ -2696,17 +2707,73 @@ img {
 }
 
 @media (max-width: 768px) {
+  .site-nav {
+    top: 10px;
+  }
+
+  .nav-container {
+    padding: 0 10px;
+    gap: 6px;
+    max-width: 100%;
+  }
+
+  .nav-brand-pill,
+  .nav-actions-group {
+    height: 42px;
+    min-height: 42px;
+    max-height: 42px;
+  }
+
+  .nav-brand-pill {
+    padding: 0 10px 0 8px;
+    gap: 6px;
+  }
+
+  .brand-name {
+    font-size: 0.85rem;
+  }
+
+  .nav-actions-group {
+    gap: 4px;
+    padding: 0 5px;
+  }
+
+  .hud-btn,
+  .nav-resume-btn,
+  .mobile-menu-btn {
+    height: 32px;
+  }
+
+  .hud-btn {
+    padding: 0 8px;
+    font-size: 0.72rem;
+  }
+
+  #theme-toggle-btn,
+  #audio-toggle-btn {
+    width: 32px;
+    padding: 0;
+  }
+
+  .nav-resume-btn {
+    padding: 0 10px;
+    font-size: 0.72rem;
+  }
+
   .mobile-nav-drawer {
     display: block;
     position: fixed;
-    top: 72px;
-    left: 16px;
-    right: 16px;
+    top: 60px;
+    left: 10px;
+    right: 10px;
+    max-height: calc(100vh - 76px);
+    overflow-y: auto;
     background: var(--bg-surface-glass);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-lg);
-    padding: 20px;
+    padding: 16px;
     box-shadow: var(--shadow-lg);
     z-index: 890;
     opacity: 0;
@@ -2752,6 +2819,15 @@ img {
 
   .nav-container {
     padding: 0 12px;
+  }
+
+  .hero-profile-card,
+  .mac-terminal-window,
+  .flagship-card,
+  .project-card,
+  .stack-card {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .hero-profile-card {
@@ -2876,14 +2952,32 @@ img {
   }
 }
 
-/* Extra Small Phones (< 400px) */
-@media (max-width: 400px) {
+/* Small & Extra Small Phones (< 480px) */
+@media (max-width: 480px) {
+  .nav-resume-btn span {
+    display: none;
+  }
+
+  .nav-resume-btn {
+    width: 32px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .brand-name {
+    font-size: 0.78rem;
+  }
+
+  .mode-pill {
+    font-size: 0.68rem;
+  }
+
   .hero-section {
-    padding: 76px 8px 30px;
+    padding: 68px 8px 30px;
   }
 
   .hero-profile-card {
-    padding: 18px 12px;
+    padding: 16px 12px;
   }
 
   .hero-avatar-big {
@@ -2893,7 +2987,7 @@ img {
   }
 
   .hero-main-name {
-    font-size: 1.45rem;
+    font-size: 1.4rem;
   }
 
   .hero-action-buttons .btn {
